@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajust — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="caseflow.css">
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi{padding:18px}
+.kpi .lab{font-size:12px;color:var(--muted);font-weight:600}
+.kpi .big{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:8px}
+.kpi .big small{font-size:15px;color:var(--muted);font-weight:700}
+.kpi .delta{margin-top:9px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+.up{color:#0B7B49}.down{color:var(--purple-d)}
+.grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin-top:16px}
+.panel{padding:18px}
+.panel h3{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+.panel .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.legend{display:flex;gap:16px;margin-top:10px;font-size:11.5px;color:var(--muted);font-weight:600}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px;vertical-align:middle}
+.mini{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)}
+.mini:last-child{border-bottom:none}
+.mini .ic{width:34px;height:34px;border-radius:9px;background:var(--purple-l);flex:none;
+  display:flex;align-items:center;justify-content:center;color:var(--purple-d);font-weight:800;font-size:12px}
+.mini .t{font-size:12.5px;font-weight:700}
+.mini .s{font-size:11px;color:var(--muted)}
+.mini .r{margin-left:auto;text-align:right}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted2);
+  font-weight:700;padding:10px 12px;border-bottom:1px solid var(--border)}
+td{padding:12px;border-bottom:1px solid var(--border);font-size:12.5px;font-weight:600}
+tr:last-child td{border-bottom:none}
+.donutwrap{display:flex;align-items:center;gap:18px;margin-top:6px}
+.dl li{list-style:none;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:9px;display:flex;align-items:center;gap:8px}
+.dl li b{color:var(--ink);margin-left:auto}
+.dl i{width:9px;height:9px;border-radius:3px;display:inline-block}
+</style></head>
+<body data-prev="tio-inbox.html" data-next="tio-pipeline.html"><div class="app">
+<aside class="side">
+  <div class="brand"><div class="mark aj">•)</div><div><b>Ajust</b><div class="sub">FOR THE TELECOMMUNICATIONS INDUSTRY OMBUDSMAN · CONCEPT</div></div></div>
+  <nav class="nav">
+    <a class="active" href="tio-dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>Dashboard</a>
+    <a href="tio-inbox.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>Escalations Inbox<span class="count">6</span></a>
+    <a href="tio-pipeline.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Cases</a>
+    <a class="inert" href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>Assessments</a>
+    <a class="inert" href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M9 13h.01M9 17h.01M15 9h.01M15 13h.01M15 17h.01"/></svg>Members</a>
+    <a class="inert" href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l3-3 3 3 4-6"/></svg>Reports</a>
+  </nav>
+  <div class="integ"><div class="row" style="padding:0;border:none"><span class="dot"></span>Ajust API · Connected</div><p>Live escalation channel active. Last sync 2 min ago.</p></div>
+  <div class="userbar"><div class="avatar">PA</div><div><div class="nm">Priya Anand</div><div class="rl">Assessment Lead</div></div></div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <h1>Dashboard</h1><span class="crumb">· Ajust escalation channel</span>
+    <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Search cases, members, references…</span></div>
+    <div class="tb-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+  </div>
+  <div class="content">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <div class="muted" style="font-size:12px">Good morning, Priya — here's how the Ajust escalation channel is performing.</div>
+      <div style="display:flex;gap:10px"><span class="ajust-chip"><span class="b">A</span>Ajust escalation channel</span><button class="btn btn-o"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Last 30 days</button></div>
+    </div>
+
+    <div class="kpis">
+      <div class="card kpi"><div class="lab">Escalations from Ajust</div><div class="big mono">148</div><div class="delta up">▲ +32% vs last month</div></div>
+      <div class="card kpi" style="border-color:#D9CCFF;background:var(--purple-ll)"><div class="lab">Avg. time to triage</div><div class="big mono">4.2 <small>hrs</small></div><div class="delta down">▼ down from 3.1 days manual</div></div>
+      <div class="card kpi"><div class="lab">Fast-tracked &amp; resolved</div><div class="big mono">61<small>%</small></div><div class="delta up">▲ within referral SLA</div></div>
+      <div class="card kpi"><div class="lab">Assessment agreement rate</div><div class="big mono">92<small>%</small></div><div class="delta up">▲ assessor accepts AI view</div></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card panel">
+        <div class="hd"><h3>Backlog &amp; resolution time</h3><span class="chip c-purple">Ajust-linked vs standard intake</span></div>
+        <svg viewBox="0 0 640 240" width="100%" height="240" preserveAspectRatio="none">
+          <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6C4CF1" stop-opacity=".22"/><stop offset="1" stop-color="#6C4CF1" stop-opacity="0"/></linearGradient></defs>
+          <g stroke="#ECECF4" stroke-width="1"><line x1="40" y1="30" x2="620" y2="30"/><line x1="40" y1="80" x2="620" y2="80"/><line x1="40" y1="130" x2="620" y2="130"/><line x1="40" y1="180" x2="620" y2="180"/></g>
+          <text x="8" y="34" fill="#A6A6BE" font-size="10">180d</text><text x="8" y="84" fill="#A6A6BE" font-size="10">120d</text><text x="8" y="134" fill="#A6A6BE" font-size="10">60d</text><text x="8" y="184" fill="#A6A6BE" font-size="10">0</text>
+          <polyline fill="none" stroke="#C9C9DA" stroke-width="2.5" stroke-dasharray="5 5" points="40,70 136,64 232,72 328,60 424,66 520,58 620,62"/>
+          <polyline fill="url(#g1)" stroke="none" points="40,120 136,132 232,140 328,150 424,158 520,166 620,172 620,180 40,180"/>
+          <polyline fill="none" stroke="#6C4CF1" stroke-width="3" points="40,120 136,132 232,140 328,150 424,158 520,166 620,172"/>
+          <g fill="#6C4CF1"><circle cx="620" cy="172" r="4.5"/><circle cx="40" cy="120" r="4"/></g>
+          <g fill="#A6A6BE" font-size="10"><text x="34" y="205">Feb</text><text x="128" y="205">Mar</text><text x="224" y="205">Apr</text><text x="320" y="205">May</text><text x="416" y="205">Jun</text><text x="512" y="205">Jul</text></g>
+        </svg>
+        <div class="legend"><span><i style="background:#6C4CF1"></i>Ajust-linked avg. days to resolve</span><span><i style="background:#C9C9DA"></i>Standard intake avg. days to resolve</span></div>
+      </div>
+
+      <div class="card panel">
+        <div class="hd"><h3>Triage outcome mix</h3></div>
+        <div class="donutwrap">
+          <svg viewBox="0 0 120 120" width="120" height="120">
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#F1F1F6" stroke-width="16"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#6C4CF1" stroke-width="16" stroke-dasharray="159 289" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#0FA79A" stroke-width="16" stroke-dasharray="72 289" stroke-dashoffset="-159" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#F59E0B" stroke-width="16" stroke-dasharray="43 289" stroke-dashoffset="-231" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+            <text x="60" y="57" text-anchor="middle" font-size="21" font-weight="800" fill="#161629">148</text>
+            <text x="60" y="74" text-anchor="middle" font-size="10" fill="#7E7E9A">contacts</text>
+          </svg>
+          <ul class="dl">
+            <li><i style="background:#6C4CF1"></i>In jurisdiction — referral<b>86</b></li>
+            <li><i style="background:#0FA79A"></i>Fast-tracked to case mgmt<b>39</b></li>
+            <li><i style="background:#F59E0B"></i>Registered as enquiry<b>23</b></li>
+          </ul>
+        </div>
+        <div style="margin-top:14px;border-top:1px solid var(--border);padding-top:12px">
+          <div style="font-size:12px;font-weight:700;margin-bottom:8px">Incoming now from Ajust</div>
+          <div class="mini"><div class="ic">TW</div><div><div class="t">Billing — charged after cancellation</div><div class="s">TelWave Broadband · conf. 88%</div></div><div class="r"><span class="chip c-green">Fast-track</span></div></div>
+          <div class="mini"><div class="ic">TN</div><div><div class="t">Financial hardship · urgent</div><div class="s">TelNet Mobile · conf. 74%</div></div><div class="r"><span class="chip c-red">2-day SLA</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card panel" style="margin-top:16px;padding:6px 6px 0">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 12px 8px">
+        <h3>Recently escalated from Ajust</h3><span class="chip c-grey">Auto-assessed on arrival</span>
+      </div>
+      <table>
+        <thead><tr><th>Reference</th><th>Consumer</th><th>Member</th><th>Issue category</th><th>AI confidence</th><th>Recommended path</th><th>SLA</th></tr></thead>
+        <tbody>
+          <tr><td class="mono" style="color:var(--purple-d)">AJ-2026-04187</td><td>M. Chen</td><td>TelWave Broadband</td><td>Billing &amp; credit mgmt</td><td><span class="chip c-green">88% · High</span></td><td>Fast-track referral</td><td class="muted mono">10d</td></tr>
+          <tr><td class="mono" style="color:var(--purple-d)">AJ-2026-04186</td><td>L. Nguyen</td><td>TelNet Mobile</td><td>Financial hardship</td><td><span class="chip c-amber">74% · Med</span></td><td style="color:var(--purple-d);font-weight:700">Bypass → Case mgmt</td><td><span class="chip c-red">2d urgent</span></td></tr>
+          <tr><td class="mono" style="color:var(--purple-d)">AJ-2026-04185</td><td>D. Sharma</td><td>OneConnect</td><td>Service fault</td><td><span class="chip c-green">91% · High</span></td><td>First-contact referral</td><td class="muted mono">14d</td></tr>
+          <tr><td class="mono" style="color:var(--purple-d)">AJ-2026-04184</td><td>R. Panetta</td><td>AirWave NBN</td><td>Privacy</td><td><span class="chip c-amber">69% · Med</span></td><td>Standard referral</td><td class="muted mono">10d</td></tr>
+          <tr><td class="mono" style="color:var(--purple-d)">AJ-2026-04183</td><td>H. Baros</td><td>Vello Telco</td><td>Pricing tariff</td><td><span class="chip c-grey">Out of scope</span></td><td class="muted">Register as enquiry</td><td class="muted">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</div><script src="flow.js"></script></body></html>

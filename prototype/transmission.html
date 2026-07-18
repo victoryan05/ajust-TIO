@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Escalating — Ajust → TIO</title>
+<link rel="stylesheet" href="ajust.css">
+</head>
+<body class="sys" data-prev="escalate.html" data-next="tio-inbox.html">
+
+<div class="pathmarker" aria-hidden="true">
+  <span class="pm-label">ESCALATION PATHWAY</span>
+  <ol class="pm-steps">
+    <li class="done">Resolution attempted</li><li class="done">Escalation offered</li><li class="done">Consent</li>
+    <li class="active">Direct escalation</li><li>Ombudsman review</li><li>Loop closed</li>
+  </ol>
+</div>
+
+<div class="sys-wrap">
+  <div class="sys-eyebrow">BEHIND THE SCENES — DIRECT ESCALATION CHANNEL</div>
+  <h1 class="sys-title">From Ajust to the TIO — <span class="sys-grad">no web form, no re-telling</span></h1>
+
+  <div class="sys-grid">
+    <div class="sys-pipeline">
+      <div class="sys-node sys-node--ajust">•) Ajust platform</div>
+      <ol class="sys-stages">
+        <li class="sys-stage"><span class="sys-tick">✓</span><div><strong>Consumer consent recorded</strong><small>8 Jul 2026 · 09:40:12 · scope: share case file &amp; evidence with the TIO</small></div></li>
+        <li class="sys-stage"><span class="sys-tick">✓</span><div><strong>Case file exported</strong><small>AJ-2026-04187 → structured case file (timeline · evidence · correspondence)</small></div></li>
+        <li class="sys-stage"><span class="sys-tick">✓</span><div><strong>Automated assessment generated</strong><small><code>tio-assessment</code> skill · jurisdiction trace ✓ · likely outcome · 88% confidence</small></div></li>
+        <li class="sys-stage"><span class="sys-tick">✓</span><div><strong>Transmitted via escalation channel</strong><small>09:42:07 · secure API — in place of the public complaint form</small></div></li>
+        <li class="sys-stage"><span class="sys-tick">✓</span><div><strong>Received by TIO intake</strong><small>Case AJ-2026-04187 lands in the Ajust escalations inbox · assessment attached</small></div></li>
+      </ol>
+      <div class="sys-node sys-node--tio">TIO intake</div>
+    </div>
+
+    <div class="sys-payload">
+      <div class="sys-payload-head">POST /v1/escalations · payload (abridged)</div>
+<pre><code>{
+  "scheme": "TIO",
+  "source": { "platform": "ajust", "case": "AJ-2026-04187" },
+  "consent": { "granted": true,
+               "at": "2026-07-08T09:40:12+10:00" },
+  "consumer": { "name": "Mia Chen",
+                "location": "Marrickville NSW" },
+  "provider": { "name": "TelWave Broadband",
+                "service": "NBN · $79/mo" },
+  "complaint": {
+    "classification": "billing.charges_after_cancellation",
+    "stream": "consumer",
+    "amount_in_dispute": 237.00,
+    "remedy_sought": ["refund_158", "withdraw_july_invoice",
+                      "confirm_closure", "no_credit_action"]
+  },
+  "timeline": [ /* 12 dated events */ ],
+  "evidence": [ "E1 cancellation email C-88213",
+                "E2 bank statements", "E3 return tracking",
+                "E4 correspondence log", "E5 july invoice" ],
+  "assessment": {
+    "jurisdiction_precheck": "eligible",
+    "likely_outcome": "refund + closure",
+    "confidence": 0.88,
+    "recommended_path": "fast_track_referral",
+    "member_questions": 2,
+    "pack": "sha256:9f2c…/assessment.md"
+  }
+}</code></pre>
+    </div>
+  </div>
+
+  <div class="sys-compare">
+    <div class="sys-compare-cell sys-compare-cell--old"><span>TODAY</span>The consumer starts over: retypes their story into a public complaint form, evidence re-uploaded, triage from scratch.</div>
+    <div class="sys-compare-cell sys-compare-cell--new"><span>ESCALATION PATHWAY</span>The ombudsman receives a complete, structured, evidence-weighed case with an assessment — ready to fast-track.</div>
+  </div>
+
+  <div class="sys-continue" id="sys-continue">
+    <a class="sys-btn" href="tio-inbox.html">Enter the TIO platform →</a>
+  </div>
+</div>
+
+<script src="flow.js"></script>
+</body>
+</html>

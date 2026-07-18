@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajust — Cases · Pipeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="caseflow.css">
+<style>
+.board{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:16px}
+.col{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:10px}
+.colhd{display:flex;align-items:center;gap:8px;padding:4px 6px 10px}
+.colhd .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.colhd .nm{font-size:11.5px;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.colhd .ct{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--border);border-radius:20px;padding:1px 8px}
+.kcard{display:block;background:#fff;border:1px solid var(--border);border-radius:11px;padding:11px;margin-bottom:9px;box-shadow:var(--shadow-sm)}
+.kcard .ref{font-size:10.5px;font-weight:800;color:var(--purple-d);font-variant-numeric:tabular-nums}
+.kcard .ti{font-size:12.5px;font-weight:700;line-height:1.3;margin:5px 0 6px}
+.kcard .mb{font-size:11px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:6px}
+.kcard .ft{display:flex;align-items:center;gap:6px;margin-top:9px;padding-top:9px;border-top:1px solid var(--border)}
+.kcard .avd{width:22px;height:22px;border-radius:6px;color:#fff;font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.mini-chip{font-size:10px;font-weight:800;border-radius:6px;padding:2px 6px}
+.aj{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;color:#161629}
+.aj .b{width:12px;height:12px;border-radius:3px;background:linear-gradient(135deg,#6C4CF1,#9C6BFF);display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;font-weight:900}
+.slaline{font-size:10px;font-weight:700;margin-top:7px;display:flex;align-items:center;gap:5px}
+.statrow{display:flex;gap:12px;margin-top:2px}
+.statrow .st{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-weight:600}
+.statrow .st b{color:var(--ink);font-size:15px}
+.kcard.dim{opacity:.62}
+.kcard.hot{border-color:#D9CCFF;box-shadow:0 4px 12px rgba(108,76,241,.12)}
+</style></head>
+<body data-prev="tio-dashboard.html" data-next="tio-case.html"><div class="app">
+<aside class="side">
+  <div class="brand"><div class="mark aj">•)</div><div><b>Ajust</b><div class="sub">FOR THE TELECOMMUNICATIONS INDUSTRY OMBUDSMAN · CONCEPT</div></div></div>
+  <nav class="nav">
+    <a href="tio-dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>Dashboard</a>
+    <a href="tio-inbox.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>Escalations Inbox<span class="count">6</span></a>
+    <a class="active" href="tio-pipeline.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Cases</a>
+    <a class="inert" href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>Assessments</a>
+    <a class="inert" href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M9 13h.01M9 17h.01M15 9h.01M15 13h.01M15 17h.01"/></svg>Members</a>
+    <a class="inert" href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l3-3 3 3 4-6"/></svg>Reports</a>
+  </nav>
+  <div class="integ"><div class="row" style="padding:0;border:none"><span class="dot"></span>Ajust API · Connected</div><p>Live escalation channel active. Last sync 2 min ago.</p></div>
+  <div class="userbar"><div class="avatar">PA</div><div><div class="nm">Priya Anand</div><div class="rl">Assessment Lead</div></div></div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <h1>Cases</h1><span class="crumb">· Pipeline view — Complaint Handling Procedures stages</span>
+    <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Search cases…</span></div>
+    <button class="btn btn-o"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></svg>Filter</button>
+  </div>
+  <div class="content">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div class="statrow">
+        <div class="st"><b>63</b> active cases</div>
+        <div class="st" style="color:#0B7B49"><b style="color:#0B7B49">41</b> from Ajust</div>
+        <div class="st" style="color:#C0362C"><b style="color:#C0362C">5</b> SLA at risk</div>
+      </div>
+      <div style="display:flex;gap:8px"><span class="chip c-purple">Board</span><span class="chip c-grey">List</span><span class="chip c-grey">Calendar</span></div>
+    </div>
+
+    <div class="board">
+      <!-- Referral -->
+      <div class="col">
+        <div class="colhd"><span class="dot" style="background:#3E7BFA"></span><span class="nm">Referral</span><span class="ct">18</span></div>
+        <a class="kcard hot" href="tio-case.html"><div class="ref">AJ-2026-04187</div><div class="ti">Charged after a confirmed cancellation</div><div class="mb">TelWave Broadband</div><div class="ft"><span class="avd" style="background:#6C4CF1">MC</span><span class="mini-chip c-green">88%</span><span class="aj"><span class="b">A</span>Ajust</span></div><div class="slaline" style="color:#7E7E9A">🕓 Fast-track · 10 business days</div></a>
+        <div class="kcard"><div class="ref">AJ-2026-04185</div><div class="ti">No service 14 days — connection fault</div><div class="mb">OneConnect</div><div class="ft"><span class="avd" style="background:#0FA79A">DS</span><span class="mini-chip c-green">91%</span><span class="aj"><span class="b">A</span>Ajust</span></div><div class="slaline" style="color:#7E7E9A">🕓 First contact · 14d</div></div>
+        <div class="kcard dim"><div class="ref">TIO-118203</div><div class="ti">Roaming charges dispute</div><div class="mb">Vello Telco</div><div class="ft"><span class="avd" style="background:#7E7E9A">KP</span><span class="mini-chip c-grey">Manual</span></div><div class="slaline" style="color:#7E7E9A">🕓 10 business days</div></div>
+      </div>
+      <!-- Case Management -->
+      <div class="col">
+        <div class="colhd"><span class="dot" style="background:#6C4CF1"></span><span class="nm">Case Mgmt ·<br>Issues Notice</span><span class="ct">9</span></div>
+        <div class="kcard"><div class="ref">AJ-2026-04160</div><div class="ti">Overcharge after plan change</div><div class="mb">TelNet Mobile</div><div class="ft"><span class="avd" style="background:#F59E0B">AR</span><span class="mini-chip c-green">85%</span><span class="aj"><span class="b">A</span>Ajust</span></div><div class="slaline" style="color:#C0362C">🕓 Response due in 2d</div></div>
+        <div class="kcard"><div class="ref">AJ-2026-04151</div><div class="ti">Wrongful debt referral</div><div class="mb">AirWave NBN</div><div class="ft"><span class="avd" style="background:#3E7BFA">GT</span><span class="mini-chip c-amber">72%</span><span class="aj"><span class="b">A</span>Ajust</span></div><div class="slaline" style="color:#7E7E9A">🕓 Both parties · 7d</div></div>
+      </div>
+      <!-- Dispute Resolution -->
+      <div class="col">
+        <div class="colhd"><span class="dot" style="background:#0FA79A"></span><span class="nm">Dispute<br>Resolution</span><span class="ct">14</span></div>
+        <div class="kcard"><div class="ref">AJ-2026-04118</div><div class="ti">Contract exit fee waiver</div><div class="mb">Skyline Broadband</div><div class="ft"><span class="avd" style="background:#6C4CF1">NF</span><span class="mini-chip c-green">90%</span><span class="aj"><span class="b">A</span>Ajust</span></div><div class="slaline" style="color:#7E7E9A">🕓 Conciliation conference booked</div></div>
+        <div class="kcard"><div class="ref">AJ-2026-04103</div><div class="ti">Faulty handset — repair vs refund</div><div class="mb">OneConnect</div><div class="ft"><span class="avd" style="background:#0FA79A">BM</span><span class="mini-chip c-green">81%</span><span class="aj"><span class="b">A</span>Ajust</span></div><div class="slaline" style="color:#7E7E9A">🕓 Awaiting member</div></div>
+        <div class="kcard dim"><div class="ref">TIO-118150</div><div class="ti">Property damage — cable trench</div><div class="mb">FibreLink Networks · occupier</div><div class="ft"><span class="avd" style="background:#7E7E9A">JW</span><span class="mini-chip c-grey">Manual</span></div><div class="slaline" style="color:#7E7E9A">🕓 Site report pending</div></div>
+      </div>
+      <!-- Preliminary View -->
+      <div class="col">
+        <div class="colhd"><span class="dot" style="background:#F59E0B"></span><span class="nm">Preliminary<br>View</span><span class="ct">11</span></div>
+        <div class="kcard"><div class="ref">AJ-2026-04077</div><div class="ti">Disputed excess data charges</div><div class="mb">TelNet Mobile</div><div class="ft"><span class="avd" style="background:#F04438">EV</span><span class="mini-chip c-green">Fair offer</span><span class="aj"><span class="b">A</span>Ajust</span></div><div class="slaline" style="color:#7E7E9A">🕓 Feedback window 10d</div></div>
+        <div class="kcard"><div class="ref">AJ-2026-04061</div><div class="ti">Privacy — details disclosed</div><div class="mb">AirWave NBN</div><div class="ft"><span class="avd" style="background:#3E7BFA">RP</span><span class="mini-chip c-amber">F&amp;R</span><span class="aj"><span class="b">A</span>Ajust</span></div><div class="slaline" style="color:#7E7E9A">🕓 Preliminary View sent</div></div>
+      </div>
+      <!-- Decision -->
+      <div class="col">
+        <div class="colhd"><span class="dot" style="background:#C0362C"></span><span class="nm">Decision</span><span class="ct">4</span></div>
+        <div class="kcard"><div class="ref">AJ-2026-03990</div><div class="ti">Sustained credit-mgmt breach</div><div class="mb">Vello Telco</div><div class="ft"><span class="avd" style="background:#6C4CF1">LK</span><span class="mini-chip c-red">Binding</span><span class="aj"><span class="b">A</span>Ajust</span></div><div class="slaline" style="color:#7E7E9A">🕓 10d response window</div></div>
+        <div class="kcard dim"><div class="ref">TIO-117995</div><div class="ti">Repeat outage — compensation</div><div class="mb">OneConnect</div><div class="ft"><span class="avd" style="background:#7E7E9A">DC</span><span class="mini-chip c-grey">Manual</span></div><div class="slaline" style="color:#7E7E9A">🕓 Drafting</div></div>
+      </div>
+      <!-- Resolved -->
+      <div class="col">
+        <div class="colhd"><span class="dot" style="background:#12B76A"></span><span class="nm">Resolved</span><span class="ct">7</span></div>
+        <div class="kcard" style="opacity:.9"><div class="ref">AJ-2026-03902</div><div class="ti">Refund for outage period</div><div class="mb">Skyline Broadband</div><div class="ft"><span class="avd" style="background:#12B76A">✓</span><span class="mini-chip c-green">Agreed</span><span class="aj"><span class="b">A</span>Ajust</span></div><div class="slaline" style="color:#0B7B49">✓ Closed · 6 days total</div></div>
+        <div class="kcard" style="opacity:.9"><div class="ref">AJ-2026-03887</div><div class="ti">Billing correction &amp; apology</div><div class="mb">TelNet Mobile</div><div class="ft"><span class="avd" style="background:#12B76A">✓</span><span class="mini-chip c-green">Agreed</span><span class="aj"><span class="b">A</span>Ajust</span></div><div class="slaline" style="color:#0B7B49">✓ Closed · 4 days total</div></div>
+        <div class="kcard dim" style="opacity:.62"><div class="ref">TIO-117740</div><div class="ti">Service restored + credit</div><div class="mb">OneConnect</div><div class="ft"><span class="avd" style="background:#12B76A">✓</span><span class="mini-chip c-green">Agreed</span></div><div class="slaline" style="color:#0B7B49">✓ Closed · 22 days total</div></div>
+      </div>
+    </div>
+
+    <div class="disclaim" style="max-width:760px">Stage columns follow the TIO's Complaint Handling Procedures (July 2025). <b>Verify column labels against the CHP document before presenting.</b> Cards marked "Manual" arrived via standard intake; all case data is fictional.</div>
+  </div>
+</div>
+</div><script src="flow.js"></script></body></html>

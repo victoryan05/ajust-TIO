@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajust — Take it further</title>
+<link rel="stylesheet" href="ajust.css">
+</head>
+<body data-prev="index.html" data-next="transmission.html">
+
+<div class="pathmarker" aria-hidden="true">
+  <span class="pm-label">ESCALATION PATHWAY</span>
+  <ol class="pm-steps">
+    <li class="done">Resolution attempted</li><li class="active">Escalation offered</li><li class="active">Consent</li>
+    <li>Direct escalation</li><li>Ombudsman review</li><li>Loop closed</li>
+  </ol>
+</div>
+
+<div class="ajust-frame">
+  <aside class="aj-sidebar">
+    <div class="aj-logo">•<span>)</span> Ajust</div>
+    <button class="aj-newcase">💬 New Case</button>
+    <div class="aj-side-label">Older</div>
+    <div class="aj-side-item aj-side-item--active">◌ TelWave — charged after cancellation</div>
+    <div class="aj-side-item">◌ New Chat</div>
+    <div class="aj-user">
+      <span class="aj-avatar aj-avatar--user">M</span>
+      <div><strong>Mia Chen</strong><br><small>mia.chen.demo@example.com</small></div>
+    </div>
+  </aside>
+  <main class="aj-main">
+    <header>
+      <div class="aj-eyebrow">MIA, READY TO ACT</div>
+      <h1 class="aj-display">Take it <em>further</em></h1>
+      <p class="aj-sub">Your agent found a free, independent next step.</p>
+    </header>
+
+    <div class="aj-chat">
+      <div class="aj-msg">
+        <span class="aj-avatar aj-avatar--agent">•)</span>
+        <div class="aj-bubble">Because TelWave is a telco, you can escalate to the <strong>Telecommunications Industry Ombudsman (TIO)</strong> — a free, independent dispute resolution service whose decisions can be binding on TelWave up to $100,000.<br><br>I've already run the checks: <strong>the TIO can take this case</strong>, and your file is complete — the cancellation confirmation, both bank charges, the modem return, and our full correspondence with TelWave. Nothing more is needed from you.</div>
+      </div>
+
+      <div class="aj-card">
+        <div class="aj-card-eyebrow">✓ READINESS CHECK</div>
+        <h3>Your case is ready to escalate</h3>
+        <div class="aj-row"><span>JURISDICTION</span><strong>Eligible — retail internet billing dispute, within limits</strong></div>
+        <div class="aj-row"><span>YOUR FILE</span><strong>Complete · 5 evidence documents · no gaps</strong></div>
+        <div class="aj-row"><span>FLAGS</span><strong>Payment reminder on a disputed amount — noted for the TIO</strong></div>
+      </div>
+
+      <div class="aj-card">
+        <div class="aj-card-eyebrow">◆ ESCALATION OPTION</div>
+        <h3>Escalate to the Telecommunications Industry Ombudsman</h3>
+        <p>With your consent, I'll send the TIO your complete case file — timeline, evidence and correspondence — together with an independent assessment that helps them fast-track it. Normally you'd retell your whole story in their complaint form; here, nothing is retyped and nothing is shared without your say-so.</p>
+        <div class="aj-row"><span>SCHEME</span><strong>Telecommunications Industry Ombudsman</strong></div>
+        <div class="aj-row"><span>COST TO YOU</span><strong>$0 — free for consumers</strong></div>
+        <div class="aj-row"><span>WHAT'S SHARED</span><strong>Case timeline · evidence E1–E5 · correspondence log</strong></div>
+        <div class="aj-row"><span>YOU'RE SEEKING</span><strong>$158 refund · July invoice withdrawn · account closed</strong></div>
+        <div class="aj-actions">
+          <button class="aj-btn aj-btn--primary" id="consent-btn" data-href="transmission.html">
+            <span class="btn-label">Yes — escalate my case</span>
+            <span class="btn-spin" hidden><span class="spinner"></span><span class="btn-step">Packaging case file…</span></span>
+          </button>
+          <a class="aj-btn aj-btn--ghost" href="index.html">Not now</a>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="flow.js"></script>
+</body>
+</html>

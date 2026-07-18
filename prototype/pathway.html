@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajust → TIO — the escalation pathway</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="caseflow.css">
+<style>
+.wrap{max-width:1440px;margin:0 auto;min-height:100vh;background:radial-gradient(1200px 500px at 30% -5%,#F0ECFF,transparent),var(--bg);padding:40px 48px}
+.h-top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.h-top .mark2{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--purple),#8B6BFF);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+.title{font-size:30px;font-weight:800;letter-spacing:-.03em;margin-top:14px}
+.title b{color:var(--purple-d)}
+.sub{font-size:14px;color:var(--muted);font-weight:600;margin-top:6px;max-width:900px}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:28px;position:relative;align-items:stretch}
+.zone{border-radius:22px;padding:22px 22px 26px;position:relative}
+.zone.a{background:linear-gradient(160deg,#F3EFFF,#FAF8FF);border:1.5px solid #E1D9FF;margin-right:70px}
+.zone.t{background:#fff;border:1.5px solid var(--border);box-shadow:var(--shadow);margin-left:70px}
+.zone .ztag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.02em;padding:6px 12px;border-radius:20px;margin-bottom:16px}
+.zone.a .ztag{background:#161629;color:#fff}
+.zone.t .ztag{background:var(--purple-l);color:var(--purple-d)}
+.zone .ztag .b{width:16px;height:16px;border-radius:5px;background:linear-gradient(135deg,#6C4CF1,#9C6BFF);display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;font-weight:900}
+.stepc{display:flex;gap:14px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.zone.a .stepc{background:rgba(255,255,255,.75)}
+.num{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff}
+.na{background:#161629}.nt{background:var(--purple)}
+.stepc .st{font-size:14px;font-weight:800;letter-spacing:-.01em}
+.stepc .sd{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.45;font-weight:500}
+.stepc .ico{margin-left:auto;width:36px;height:36px;border-radius:10px;background:var(--purple-l);display:flex;align-items:center;justify-content:center;flex:none}
+.stepc .ico svg{width:18px;height:18px;stroke:var(--purple-d)}
+.bridge{position:absolute;left:50%;top:70px;transform:translateX(-50%);width:150px;display:flex;flex-direction:column;align-items:center;z-index:5}
+.apipill{background:var(--purple);color:#fff;font-weight:800;font-size:12px;padding:8px 14px;border-radius:20px;box-shadow:0 8px 20px rgba(108,76,241,.35);display:flex;align-items:center;gap:7px;white-space:nowrap}
+.apipill svg{width:14px;height:14px;stroke:#fff}
+.arrow{color:var(--purple);margin:6px 0}
+.payload{background:#161629;color:#fff;border-radius:14px;padding:14px;width:196px;box-shadow:0 14px 32px rgba(20,20,45,.28)}
+.payload .pt{font-size:11px;font-weight:800;letter-spacing:.04em;color:#B9B9D0;margin-bottom:9px;display:flex;align-items:center;gap:6px}
+.payload .pl{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.payload .pl:last-child{border-bottom:none}
+.payload .pl svg{width:13px;height:13px;stroke:#9C8BFF;flex:none}
+.payload .pl .vv{margin-left:auto;color:#8AE6C6;font-weight:800;font-family:ui-monospace,monospace;font-size:11px}
+.foot{display:flex;gap:14px;margin-top:26px}
+.fcard{flex:1;background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow-sm)}
+.fcard .fi{width:44px;height:44px;border-radius:12px;background:var(--purple-l);display:flex;align-items:center;justify-content:center;flex:none}
+.fcard .fi svg{width:22px;height:22px;stroke:var(--purple-d)}
+.fcard .fv{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.fcard .fl{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.restart{margin-top:26px;display:flex;justify-content:center}
+@media (max-width:1080px){.lanes{grid-template-columns:1fr}.zone.a{margin-right:0}.zone.t{margin-left:0;margin-top:110px}.bridge{position:relative;left:auto;top:auto;transform:none;margin:18px auto -90px}}
+</style></head>
+<body data-prev="confirmation.html">
+<div class="wrap">
+  <div class="h-top"><div class="mark2">A</div><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#A6A6BE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="mark">T</div>
+    <span style="font-size:12px;font-weight:700;color:var(--muted);margin-left:4px">Ajust &nbsp;→&nbsp; Telecommunications Industry Ombudsman</span></div>
+  <div class="title">From Ajust to the Ombudsman — <b>the escalation pathway</b></div>
+  <div class="sub">When Ajust's agent can't resolve a consumer's complaint, it escalates directly to the TIO through a structured channel — carrying an automated assessment that lets the TIO fast-track triage and dispute resolution.</div>
+
+  <div class="lanes">
+    <!-- AJUST LANE -->
+    <div class="zone a">
+      <span class="ztag"><span class="b">A</span>AJUST PLATFORM · consumer side</span>
+      <div class="stepc"><div class="num na">1</div><div><div class="st">Agent attempts resolution</div><div class="sd">Ajust's AI agent contacts the business on the consumer's behalf and works the issue.</div></div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div></div>
+      <div class="stepc"><div class="num na">2</div><div><div class="st">Case remains unresolved</div><div class="sd">The business declines or stalls; the consumer's issue is still open.</div></div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></div></div>
+      <div class="stepc"><div class="num na">3</div><div><div class="st">Readiness check → escalation offered</div><div class="sd">The agent pre-checks jurisdiction and completes the consumer's file — only then offers the ombudsman as a next step.</div></div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg></div></div>
+      <div class="stepc" style="border-color:#D9CCFF;background:#fff"><div class="num na">4</div><div><div class="st">Consumer agrees → direct escalation</div><div class="sd">The agent escalates via secure channel / API — not the public complaint form.</div></div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></div></div>
+    </div>
+
+    <!-- TIO LANE -->
+    <div class="zone t">
+      <span class="ztag"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#5A3AE0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V5z"/></svg>AJUST FOR OMBUDSMEN · TIO side</span>
+      <div class="stepc"><div class="num nt">5</div><div><div class="st">Structured intake &amp; triage support</div><div class="sd">The jurisdiction trace, stream mapping and urgency screen arrive pre-computed — the TIO verifies in minutes, not days.</div></div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg></div></div>
+      <div class="stepc"><div class="num nt">6</div><div><div class="st">Fast-tracked case management</div><div class="sd">The assessment — likely outcome, confidence score &amp; the cited basis — lands with the case officer, cutting time to resolution. The TIO decides.</div></div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg></div></div>
+      <div style="background:var(--purple-ll);border:1px solid #E1D9FF;border-radius:14px;padding:15px;margin-top:6px">
+        <div style="font-size:12px;font-weight:800;color:var(--purple-d);display:flex;align-items:center;gap:8px;margin-bottom:8px"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#5A3AE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V5z"/><path d="m9 12 2 2 4-4"/></svg>Arrives pre-assessed</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip c-green">Likely outcome: refund + closure</span><span class="chip c-purple">Confidence 88%</span><span class="chip c-blue">In jurisdiction</span><span class="chip c-teal">Within $100k cap</span></div>
+      </div>
+    </div>
+
+    <!-- BRIDGE -->
+    <div class="bridge">
+      <div class="apipill"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Secure API</div>
+      <svg class="arrow" viewBox="0 0 24 40" width="26" height="42" fill="none" stroke="#6C4CF1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v34M4 28l8 8 8-8"/></svg>
+      <div class="payload">
+        <div class="pt"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#B9B9D0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>ESCALATION PAYLOAD</div>
+        <div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Complaint record<span class="vv">✓</span></div>
+        <div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Evidence bundle<span class="vv">5</span></div>
+        <div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V5z"/></svg>Auto-assessment<span class="vv">88%</span></div>
+        <div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Basis &amp; citations<span class="vv">3</span></div>
+        <div class="pl"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>Consumer consent<span class="vv">✓</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="fcard"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><div class="fv">Hours, not weeks</div><div class="fl">from escalation to triaged case</div></div></div>
+    <div class="fcard"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l3-3 3 3 4-6"/></svg></div><div><div class="fv">Lower backlog</div><div class="fl">clean, structured, complete intake</div></div></div>
+    <div class="fcard"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V5z"/><path d="m9 12 2 2 4-4"/></svg></div><div><div class="fv">Independence kept</div><div class="fl">assessment assists — TIO decides</div></div></div>
+  </div>
+
+  <div class="restart">
+    <a class="btn btn-p" href="index.html">↺ Restart the walkthrough</a>
+  </div>
+</div>
+<script src="flow.js"></script></body></html>

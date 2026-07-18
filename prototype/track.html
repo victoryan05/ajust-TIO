@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajust — Tracking your TIO case</title>
+<link rel="stylesheet" href="ajust.css">
+</head>
+<body data-prev="confirmation.html">
+
+<div class="ajust-frame">
+  <aside class="aj-sidebar">
+    <div class="aj-logo">•<span>)</span> Ajust</div>
+    <button class="aj-newcase">💬 New Case</button>
+    <div class="aj-side-label">Older</div>
+    <div class="aj-side-item aj-side-item--active">◌ TelWave — charged after cancellation</div>
+    <div class="aj-side-item">◌ New Chat</div>
+    <div class="aj-user">
+      <span class="aj-avatar aj-avatar--user">M</span>
+      <div><strong>Mia Chen</strong><br><small>mia.chen.demo@example.com</small></div>
+    </div>
+  </aside>
+  <main class="aj-main">
+    <header>
+      <div class="aj-eyebrow">MIA · CASE TRACKING</div>
+      <h1 class="aj-display">Tracking your <em>TIO case</em></h1>
+      <p class="aj-sub">AJ-2026-04187 · escalated to the Telecommunications Industry Ombudsman on 8 July</p>
+    </header>
+
+    <div class="aj-chat">
+      <div class="aj-msg">
+        <span class="aj-avatar aj-avatar--agent">•)</span>
+        <div class="aj-bubble">Here's exactly where your case is. Each step updates automatically as the ombudsman progresses it — you don't need to chase anyone. I'll message you here the moment anything changes.</div>
+      </div>
+
+      <ol class="trk">
+        <li class="done">
+          <span class="tk">✓</span>
+          <div class="tbody">
+            <div class="th">Escalated to the TIO <span class="trk-chip">via escalation channel</span></div>
+            <div class="ts">8 July, 9:42 am — your complete case file, evidence and consent sent directly to the ombudsman.</div>
+          </div>
+        </li>
+        <li class="done">
+          <span class="tk">✓</span>
+          <div class="tbody">
+            <div class="th">Assessment reviewed by a TIO officer <span class="trk-chip">update via escalation channel</span></div>
+            <div class="ts">The officer reviewed the automated assessment that accompanied your case and agreed with it.</div>
+          </div>
+        </li>
+        <li class="done">
+          <span class="tk">✓</span>
+          <div class="tbody">
+            <div class="th">Fast-track referral issued to TelWave <span class="trk-chip">update via escalation channel</span></div>
+            <div class="ts">8 July, 9:58 am — the TIO put your case to TelWave with the expected outcome attached (refund $158, withdraw the July invoice, confirm closure).</div>
+          </div>
+        </li>
+        <li class="now">
+          <span class="tk">●</span>
+          <div class="tbody">
+            <div class="th">Awaiting TelWave's response <span class="trk-chip trk-chip--now">Due 22 July</span></div>
+            <div class="ts">TelWave has 10 business days to respond to the TIO. This is where your case is now.</div>
+          </div>
+        </li>
+        <li class="todo">
+          <span class="tk">4</span>
+          <div class="tbody">
+            <div class="th">If unresolved — TIO case management</div>
+            <div class="ts">If TelWave doesn't resolve it, the TIO moves to case management and can make a decision that's binding on TelWave up to $100,000.</div>
+          </div>
+        </li>
+        <li class="todo">
+          <span class="tk">5</span>
+          <div class="tbody">
+            <div class="th">Outcome</div>
+            <div class="ts">You'll be notified here as soon as there's a resolution or decision.</div>
+          </div>
+        </li>
+      </ol>
+
+      <div class="aj-divider"><span id="shared">What was shared with the TIO</span></div>
+
+      <div class="aj-card" style="margin-left:0">
+        <div class="aj-card-eyebrow">✓ CONSENT RECORD</div>
+        <h3>You approved this on 8 July, 9:40 am</h3>
+        <p style="margin-bottom:0">Scope: share your case file, evidence and contact details with the Telecommunications Industry Ombudsman for dispute resolution. Nothing beyond this was shared, and you can ask your agent to withdraw consent at any time.</p>
+      </div>
+
+      <div class="aj-card" style="margin-left:0">
+        <div class="aj-card-eyebrow">📎 SHARED WITH THE OMBUDSMAN</div>
+        <div class="shared-item"><span class="si">▤</span><div><div class="sh">Structured case file</div><div class="sd">Your complaint, the timeline of events, and the remedy you're seeking</div></div></div>
+        <div class="shared-item"><span class="si">E1</span><div><div class="sh">Cancellation confirmation C-88213</div><div class="sd">TelWave's own email confirming cancellation effective 30 April</div></div></div>
+        <div class="shared-item"><span class="si">E2</span><div><div class="sh">Bank statements (May–June)</div><div class="sd">The two $79 direct debits taken after cancellation</div></div></div>
+        <div class="shared-item"><span class="si">E3</span><div><div class="sh">Modem return tracking</div><div class="sd">Proof the equipment was returned and the service ended</div></div></div>
+        <div class="shared-item"><span class="si">E4</span><div><div class="sh">Correspondence log CMP-40917</div><div class="sd">The full record of your agent's contact with TelWave</div></div></div>
+        <div class="shared-item"><span class="si">E5</span><div><div class="sh">July invoice &amp; payment reminder</div><div class="sd">The charge and reminder issued while your complaint was open</div></div></div>
+        <div class="shared-item"><span class="si">✦</span><div><div class="sh">Independent assessment</div><div class="sd">The automated evaluation that helped the TIO fast-track your case</div></div></div>
+      </div>
+
+      <div class="aj-cta">
+        <a class="aj-btn aj-btn--ghost" href="confirmation.html">← Back to case</a>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="flow.js"></script>
+</body>
+</html>
